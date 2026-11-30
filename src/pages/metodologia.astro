@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITIO } from '../config';
+import { meta, fechaLarga, gad } from '../lib/datos';
+import correcciones from '../../data/correcciones.json';
+---
+<Base titulo="Fuentes y políticas" descripcion="De dónde salen los datos de Ilumán Transparente, qué publicamos, qué no, y cómo pedir una corrección.">
+  <span class="etiqueta">Metodología</span>
+  <h1>Fuentes y políticas</h1>
+  <p class="intro">
+    Este es un proyecto ciudadano independiente. No está vinculado al GAD Parroquial, a ningún partido ni a ninguna
+    candidatura. Su objetivo es que la información pública sea fácil de encontrar y de entender.
+  </p>
+
+  <h2 id="fuentes">Fuentes</h2>
+  <div class="tabla-envoltura">
+    <table>
+      <thead><tr><th>Dato</th><th>Fuente</th><th>Actualización</th></tr></thead>
+      <tbody>
+        <tr><td>Contratos y compras del GAD</td><td>Plataforma de datos abiertos del SERCOP (OCDS), código de entidad {gad.codigoSercop}</td><td>Automática, cada semana</td></tr>
+        <tr><td>Obras de otras instituciones en Ilumán</td><td>Plataforma de datos abiertos del SERCOP</td><td>Revisión manual</td></tr>
+        <tr><td>Presupuesto y proyectos 2025</td><td>Informe de Rendición de Cuentas N.° {gad.rendicion2025.informe}, sistema del CPCCS</td><td>Anual</td></tr>
+        <tr><td>Asignación 2026</td><td>Ministerio de Economía y Finanzas (Registro Oficial)</td><td>Anual</td></tr>
+        <tr><td>Topes de sueldos</td><td>Acuerdo Ministerial MDT-2025-179 y COOTAD</td><td>Cuando cambie la norma</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="nota">Última actualización automática: {fechaLarga(meta.actualizado)}. {meta.nota}</p>
+
+  <h2 id="politicas">Nuestras políticas</h2>
+  <ol>
+    <li><strong>Solo información pública.</strong> Todo lo publicado viene de fuentes oficiales de acceso libre o de respuestas a solicitudes de acceso a la información pública, y cada dato enlaza a su origen.</li>
+    <li><strong>Datos separados de opiniones.</strong> Los datos se presentan tal como los publica la fuente. Cuando hacemos un cálculo, una agrupación o una estimación, lo decimos expresamente.</li>
+    <li><strong>Preguntas, no acusaciones.</strong> Si al comparar fuentes algo no cuadra, lo presentamos como una pregunta y la planteamos formalmente al GAD. No atribuimos delitos ni intenciones a nadie.</li>
+    <li><strong>Autoridades electas:</strong> publicamos nombre, cargo y remuneración, como permite la Ley Orgánica de Protección de Datos Personales para los servidores públicos.</li>
+    <li><strong>Personal que no es autoridad electa:</strong> publicamos solo cargo y monto, sin nombres.</li>
+    <li><strong>Contratistas:</strong> publicamos solo el nombre que figura en el SERCOP y los datos del contrato. Nunca cédula, RUC de personas naturales, dirección ni teléfono.</li>
+    <li><strong>Consulta responsable de datos.</strong> La actualización automática usa la API pública de datos abiertos del SERCOP una vez por semana, con pausas entre consultas. No se evaden captchas ni se accede a páginas protegidas.</li>
+    <li><strong>Correcciones visibles.</strong> Si nos equivocamos, corregimos y dejamos constancia abajo.</li>
+  </ol>
+
+  <h2 id="derecho-de-respuesta">Derecho de respuesta</h2>
+  <div class="caja caja-dato">
+    <p>
+      Si eres autoridad o servidor del GAD, contratista, o cualquier persona mencionada aquí, y quieres aclarar,
+      contextualizar o corregir algo, escríbenos a <a href={`mailto:${SITIO.contacto}`}>{SITIO.contacto}</a>.
+    </p>
+    <p>Publicaremos tu respuesta junto al dato correspondiente, sin editar su contenido (salvo datos personales de terceros).</p>
+  </div>
+
+  <h2 id="correcciones">Registro de correcciones</h2>
+  {correcciones.length === 0 ? (
+    <p class="nota">Aún no hay correcciones registradas.</p>
+  ) : (
+    <ul>{correcciones.map((c: { fecha: string; texto: string }) => <li><strong>{c.fecha}:</strong> {c.texto}</li>)}</ul>
+  )}
+
+  <h2>Base legal</h2>
+  <ul>
+    <li>Constitución de la República, art. 18, num. 2: derecho a acceder libremente a la información generada en entidades públicas.</li>
+    <li>Ley Orgánica de Transparencia y Acceso a la Información Pública (LOTAIP).</li>
+    <li>Ley Orgánica de Protección de Datos Personales: los nombres, cargos y la remuneración de los servidores públicos pueden ser tratados como información pública.</li>
+  </ul>
+  <p class="nota">Este sitio no ofrece asesoría legal.</p>
+
+  <h2>Limitaciones conocidas</h2>
+  <ul>
+    <li>Las compras de ínfima cuantía, los convenios y los sueldos no aparecen en la plataforma del SERCOP.</li>
+    <li>La API del SERCOP no siempre devuelve el detalle (ganador, número de ofertas) de los procesos de 2023.</li>
+    <li>La búsqueda de obras de otras instituciones depende de que la descripción mencione «Ilumán».</li>
+    <li>El sitio web oficial del GAD está suspendido, por lo que sus documentos de respaldo no se pueden consultar en línea.</li>
+  </ul>
+
+  <p class="nota">Código fuente del sitio: repositorio privado por ahora.</p>
+</Base>

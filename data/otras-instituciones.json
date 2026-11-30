@@ -1,0 +1,67 @@
+[
+  {
+    "anio": 2026,
+    "institucion": "Prefectura de Imbabura",
+    "obra": "Adoquinados en Jawapamba, Capilla, Sintsi Uco y Picuasi Pugro; calle Antonio Esparza; Av. Los Vencedores (Carabuela). Incluye un tramo en la parroquia El Jordán.",
+    "monto": 1029547.53,
+    "presupuesto": 1083749.58,
+    "ganador": "TERAN HERRERIA HECTOR MIGUEL",
+    "ofertas": 4,
+    "plazoDias": 150,
+    "codigo": "LICO-GADPI-2026-005-12001",
+    "ocid": "ocds-5wno2w-LICO-GADPI-2026-005-12001",
+    "nota": "Los estudios de esta obra los contrató el GAD parroquial en 2024 (CDC-GADPRSJI-2024-02, $12.000)."
+  },
+  {
+    "anio": 2025,
+    "institucion": "Prefectura de Imbabura",
+    "obra": "Tubería PVC corrugada para pasos de agua (contrato compartido con San Blas, Pablo Arenas y otras parroquias).",
+    "monto": 33500,
+    "presupuesto": null,
+    "ganador": null,
+    "ofertas": null,
+    "plazoDias": null,
+    "codigo": "SIE-GADPI-2025-040-12001",
+    "ocid": "ocds-5wno2w-SIE-GADPI-2025-040-12001",
+    "nota": "Monto total del contrato; la parte que corresponde a Ilumán no está desglosada."
+  },
+  {
+    "anio": 2024,
+    "institucion": "Municipio de Otavalo",
+    "obra": "Construcción de adoquinado, aceras y bordillos en la parroquia San Juan de Ilumán, segunda etapa.",
+    "monto": 167083.69,
+    "presupuesto": 167083.69,
+    "ganador": null,
+    "ofertas": null,
+    "plazoDias": null,
+    "codigo": "MCO-GADMCO-2024-003-26427",
+    "ocid": "ocds-5wno2w-MCO-GADMCO-2024-003-26427",
+    "nota": null
+  },
+  {
+    "anio": 2024,
+    "institucion": "Prefectura de Imbabura",
+    "obra": "Rehabilitación de infraestructura hidráulica de las juntas de riego de las acequias La Victoria, Pérez y otras (contrato compartido entre varias parroquias).",
+    "monto": 426592.55,
+    "presupuesto": 540630.61,
+    "ganador": null,
+    "ofertas": null,
+    "plazoDias": null,
+    "codigo": "COTO-GADPI-2024-015-12001",
+    "ocid": "ocds-5wno2w-COTO-GADPI-2024-015-12001",
+    "nota": "Monto total del contrato; la parte que corresponde a Ilumán no está desglosada."
+  },
+  {
+    "anio": 2023,
+    "institucion": "Prefectura de Imbabura",
+    "obra": "Rehabilitación de la infraestructura hidráulica del canal principal de la acequia Peguche – San Antonio, parroquia Ilumán.",
+    "monto": 42570.42,
+    "presupuesto": 42570.42,
+    "ganador": null,
+    "ofertas": null,
+    "plazoDias": null,
+    "codigo": "MCO-GADPI-2023-015-12001",
+    "ocid": "ocds-5wno2w-MCO-GADPI-2023-015-12001",
+    "nota": null
+  }
+]

@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import { otras, usd, enlaceOcds } from '../lib/datos';
+---
+<Base titulo="Obras de otras instituciones" descripcion="Obras de la Prefectura de Imbabura y del Municipio de Otavalo en la parroquia San Juan de Ilumán.">
+  <span class="etiqueta">Otras instituciones</span>
+  <h1>Obras de la Prefectura y el Municipio en Ilumán</h1>
+  <p class="intro">
+    Muchas obras grandes en la parroquia no las contrata el GAD parroquial sino la Prefectura de Imbabura o el
+    Municipio de Otavalo. A menudo la junta parroquial aporta los estudios o una contraparte, y la otra institución construye.
+  </p>
+
+  <div class="caja caja-dato">
+    <h3>Ejemplo: el adoquinado de Jawapamba, Carabuela y la calle Esparza</h3>
+    <ol class="pasos">
+      <li><strong>2024 – GAD parroquial:</strong> contrata los estudios de ingeniería del adoquinado por $12.000.</li>
+      <li><strong>2025 – GAD parroquial:</strong> reporta $32.000 como «estudios y contraparte para el anillo vial de Carabuela y calle Esparza».</li>
+      <li><strong>2026 – Prefectura de Imbabura:</strong> adjudica la construcción por {usd(1029547.53)}, con un plazo de 150 días.</li>
+    </ol>
+  </div>
+
+  <h2>Contratos encontrados</h2>
+  <div class="tabla-envoltura">
+    <table>
+      <thead><tr><th>Año</th><th>Institución</th><th>Obra</th><th>Contratista</th><th class="num">Monto</th></tr></thead>
+      <tbody>
+        {otras.map((o) => (
+          <tr>
+            <td>{o.anio}</td>
+            <td>{o.institucion}</td>
+            <td>
+              {o.obra}
+              {o.nota && <><br /><span class="nota">{o.nota}</span></>}
+              <br /><a class="nota" href={enlaceOcds(o.ocid)} rel="nofollow">{o.codigo}</a>
+            </td>
+            <td>{o.ganador ?? <span class="nota">No disponible</span>}{o.ofertas ? <><br /><span class="nota">{o.ofertas} ofertas</span></> : null}</td>
+            <td class="num">{usd(o.monto)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="nota">
+    Fuente: plataforma de datos abiertos del SERCOP. Esta lista se arma buscando «Ilumán» en las descripciones de los
+    contratos, así que puede faltar alguna obra que no mencione el nombre de la parroquia.
+  </p>
+</Base>

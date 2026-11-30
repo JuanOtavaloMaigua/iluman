@@ -1,0 +1,21 @@
+{
+  "name": "iluman-transparente",
+  "version": "1.0.0",
+  "description": "Sitio ciudadano independiente con información pública del GAD Parroquial Rural San Juan de Ilumán",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "actualizar-datos": "node scripts/actualizar-sercop.mjs",
+    "deploy": "astro build && wrangler deploy"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.1"
+  },
+  "private": true,
+  "type": "module"
+}

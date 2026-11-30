@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import { gad, usd } from '../lib/datos';
+
+const s = gad.sueldos;
+const techoPres = s.escalaPresidente.find((e) => e.grupo === s.grupoIluman)!.techo;
+const techoVocal = (techoPres * s.topeVocalesPorcentaje) / 100;
+const r = gad.rendicion2025;
+---
+<Base titulo="Autoridades y sueldos" descripcion="Quién dirige el GAD Parroquial de Ilumán y qué topes legales aplican a sus sueldos.">
+  <span class="etiqueta">Autoridades y sueldos</span>
+  <h1>Autoridades y sueldos</h1>
+  <p class="intro">
+    La remuneración de las autoridades y servidores públicos es información pública por ley. Como el GAD aún no la
+    tiene publicada en línea, aquí explicamos <strong>las reglas que la limitan</strong>. Cuando tengamos los montos
+    reales, los publicaremos con su fuente.
+  </p>
+
+  <h2>La junta parroquial</h2>
+  <div class="tarjetas">
+    <div class="tarjeta">
+      <p class="rotulo">Presidente ({gad.autoridades.periodo})</p>
+      <p class="cifra" style="font-size:1.4rem">{gad.autoridades.presidente}</p>
+      <p class="fuente">{gad.autoridades.presidenteFuente}</p>
+    </div>
+    <div class="tarjeta">
+      <p class="rotulo">Vocales además del presidente</p>
+      <p class="cifra">{gad.autoridades.vocales}</p>
+      <p class="fuente">5 vocales electos en total; el más votado preside.</p>
+    </div>
+  </div>
+  <p class="nota">{gad.autoridades.nota}</p>
+
+  <h2>¿Cuánto pueden ganar como máximo?</h2>
+  <p>
+    El Ministerio del Trabajo fija un piso y un techo para el sueldo del presidente según el presupuesto de cada junta
+    ({s.norma}). El piso es el salario básico unificado ({usd(s.sbu2026, 0)} en 2026).
+  </p>
+  <div class="tabla-envoltura">
+    <table>
+      <thead><tr><th>Grupo</th><th>Presupuesto de la junta</th><th class="num">Techo del presidente</th><th class="num">Techo de cada vocal ({s.topeVocalesPorcentaje} %)</th></tr></thead>
+      <tbody>
+        {s.escalaPresidente.map((e) => (
+          <tr style={e.grupo === s.grupoIluman ? 'background:#e3efe8;font-weight:600' : ''}>
+            <td>{e.grupo} {e.grupo === s.grupoIluman && <span class="chip">Ilumán</span>}</td>
+            <td>{e.rango}</td>
+            <td class="num">{usd(e.techo, 0)}</td>
+            <td class="num">{usd((e.techo * s.topeVocalesPorcentaje) / 100, 0)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="nota">
+    Fuente: <a href={s.normaUrl}>{s.norma}</a>, artículos 1 y 3. El tope de los vocales (máximo {s.topeVocalesPorcentaje} % de lo que gana el
+    presidente) viene del artículo 358 del COOTAD. El techo de cada vocal es un cálculo de este sitio.
+  </p>
+
+  <div class="caja caja-dato">
+    <h3>Lo que aplica a Ilumán</h3>
+    <ul>
+      <li>Con un presupuesto de {usd(r.presupuestoCodificado, 0)} en 2025 (y {usd(gad.asignacion2026.monto, 0)} estimados para 2026), Ilumán está en el grupo <strong>{s.grupoIluman}</strong>.</li>
+      <li>El presidente puede ganar entre {usd(s.sbu2026, 0)} y <strong>{usd(techoPres, 0)}</strong> al mes.</li>
+      <li>Cada vocal puede ganar como máximo el {s.topeVocalesPorcentaje} % de lo que gane el presidente: hasta <strong>{usd(techoVocal, 0)}</strong> si el presidente cobrara el techo.</li>
+      <li>El secretario/a o tesorero/a no puede ganar menos de {usd(s.pisoSecretario, 0)}.</li>
+    </ul>
+    <p class="nota">Son límites, no sueldos reales. Cada junta fija el monto exacto por resolución.</p>
+  </div>
+
+  <div class="caja caja-pregunta">
+    <h3>Análisis de este sitio (estimación, no dato oficial)</h3>
+    <p>
+      En 2025 todo el gasto corriente del GAD (sueldos de autoridades y personal, servicios básicos, suministros)
+      fue de {usd(r.corrienteEjecutado)}. Si el presidente y los cuatro vocales cobraran sus topes, solo sus sueldos y
+      beneficios de ley superarían los $60.000 al año, y quedaría poco para el resto. Por eso es probable que los
+      sueldos reales estén bastante por debajo de los topes. La cifra exacta solo la puede dar el GAD.
+    </p>
+  </div>
+
+  <h2>Personal administrativo y de servicios</h2>
+  <p>
+    Por respeto a su privacidad, de los empleados que no son autoridades electas (secretaría, técnicos, choferes,
+    personal de mantenimiento) publicaremos <strong>solo el cargo y el monto</strong>, nunca su nombre. <a href="/metodologia/#politicas">Ver nuestras políticas</a>.
+  </p>
+</Base>

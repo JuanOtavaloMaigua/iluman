@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import { contratos, usd, resumenPorAnio, enlaceOcds, codigoProceso, meta, fechaLarga } from '../lib/datos';
+
+const resumen = resumenPorAnio();
+const procesos = contratos.filter((c) => c.categoria !== 'Catálogo electrónico');
+const anios = [...new Set(contratos.map((c) => c.anio))].sort((a, b) => b - a);
+const ordenados = [...contratos].sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
+---
+<Base titulo="Contratos" descripcion="Procesos de contratación y compras por catálogo del GAD Parroquial de Ilumán en el SERCOP desde 2023.">
+  <span class="etiqueta">Compras públicas</span>
+  <h1>Contratos del GAD</h1>
+  <p class="intro">
+    Todo lo que el GAD Parroquial de Ilumán ha registrado en la plataforma de datos abiertos de Compras Públicas
+    (SERCOP) desde 2023: <strong>{contratos.length} registros</strong>. Se actualiza automáticamente cada semana.
+  </p>
+
+  <div class="caja caja-dato">
+    <strong>Qué está aquí y qué no.</strong> Aparecen los procesos de contratación (subastas, licitaciones,
+    contrataciones directas) y las órdenes de compra por catálogo electrónico. <strong>No aparecen</strong> las compras
+    de ínfima cuantía (montos pequeños, de hasta unos pocos miles de dólares), los convenios con otras instituciones ni
+    los pagos de sueldos, porque no se publican en esta plataforma.
+  </div>
+
+  <h2>Resumen por año</h2>
+  <div class="tabla-envoltura">
+    <table>
+      <thead>
+        <tr><th>Año</th><th class="num">Procesos</th><th class="num">Monto procesos</th><th class="num">Órdenes de catálogo</th><th class="num">Monto catálogo</th><th class="num">Total</th></tr>
+      </thead>
+      <tbody>
+        {[...resumen].reverse().map((x) => (
+          <tr>
+            <td>{x.anio}</td>
+            <td class="num">{x.procesos}</td>
+            <td class="num">{usd(x.montoProcesos)}</td>
+            <td class="num">{x.ordenesCatalogo}</td>
+            <td class="num">{usd(x.montoCatalogo)}</td>
+            <td class="num"><strong>{usd(x.total)}</strong></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="nota">El año corresponde al que el SERCOP asigna al proceso, que puede ser distinto del año de la fecha de adjudicación.</p>
+
+  <h2>Procesos de contratación</h2>
+  <p>Las compras más grandes. Para el ganador mostramos únicamente el nombre que publica el SERCOP.</p>
+  <div class="tabla-envoltura">
+    <table>
+      <thead><tr><th>Año</th><th>Objeto</th><th>Tipo</th><th>Ganador</th><th class="num">Ofertas</th><th class="num">Monto</th></tr></thead>
+      <tbody>
+        {procesos.sort((a, b) => b.anio - a.anio).map((c) => (
+          <tr>
+            <td>{c.anio}</td>
+            <td>
+              {c.descripcion || <em>Sin descripción publicada (proceso posiblemente cancelado o desierto)</em>}
+              <br /><a class="nota" href={enlaceOcds(c.ocid)} rel="nofollow">{codigoProceso(c.ocid)}</a>
+            </td>
+            <td>{c.tipo ?? '—'}</td>
+            <td>{c.ganador ?? <span class="nota">No disponible</span>}</td>
+            <td class="num">{c.ofertas ?? '—'}</td>
+            <td class="num">{usd(c.monto)}{c.presupuesto && c.monto && c.presupuesto > c.monto ? <><br /><span class="nota">Presup.: {usd(c.presupuesto)}</span></> : null}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="nota">Un solo oferente no implica nada irregular: en la contratación directa de consultorías la ley permite invitar a un único consultor.</p>
+
+  <h2>Todos los registros</h2>
+  <div class="filtros" id="filtros">
+    <label>Buscar
+      <input type="search" id="f-texto" placeholder="Ej.: tóner, rejilla, estadio" />
+    </label>
+    <label>Año
+      <select id="f-anio">
+        <option value="">Todos</option>
+        {anios.map((a) => <option value={a}>{a}</option>)}
+      </select>
+    </label>
+    <label>Tipo
+      <select id="f-cat">
+        <option value="">Todos</option>
+        <option>Proceso de contratación</option>
+        <option>Catálogo electrónico</option>
+      </select>
+    </label>
+    <p class="nota" id="f-conteo" aria-live="polite"></p>
+  </div>
+  <div class="tabla-envoltura">
+    <table id="tabla-contratos">
+      <thead><tr><th>Fecha</th><th>Descripción</th><th>Tipo</th><th class="num">Monto</th></tr></thead>
+      <tbody>
+        {ordenados.map((c) => (
+          <tr data-anio={c.anio} data-cat={c.categoria} data-monto={c.monto ?? 0} data-texto={`${c.descripcion} ${c.ocid} ${c.ganador ?? ''}`.toLowerCase()}>
+            <td style="white-space:nowrap">{c.fecha ?? '—'}</td>
+            <td>{c.descripcion || <em>Sin descripción</em>}<br /><a class="nota" href={enlaceOcds(c.ocid)} rel="nofollow">{codigoProceso(c.ocid)}</a></td>
+            <td><span class={c.categoria === 'Catálogo electrónico' ? 'chip gris' : 'chip'}>{c.categoria}</span></td>
+            <td class="num">{usd(c.monto)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p><button type="button" class="mas" id="ver-todos" hidden>Ver todos</button></p>
+  <p class="nota">
+    Fuente: plataforma de datos abiertos del SERCOP (estándar OCDS), código de entidad 115769. Cada código enlaza al
+    registro original. Última actualización: {fechaLarga(meta.actualizado)}.
+  </p>
+
+  <script>
+    const texto = document.getElementById('f-texto') as HTMLInputElement;
+    const anio = document.getElementById('f-anio') as HTMLSelectElement;
+    const cat = document.getElementById('f-cat') as HTMLSelectElement;
+    const conteo = document.getElementById('f-conteo')!;
+    const filas = [...document.querySelectorAll<HTMLTableRowElement>('#tabla-contratos tbody tr')];
+    const fmt = new Intl.NumberFormat('es-EC', { style: 'currency', currency: 'USD' });
+    const verTodos = document.getElementById('ver-todos') as HTMLButtonElement;
+    const LIMITE = 25;
+    let todos = false;
+    function filtrar() {
+      const t = texto.value.trim().toLowerCase();
+      let n = 0, suma = 0;
+      for (const f of filas) {
+        const ok = (!t || f.dataset.texto!.includes(t)) && (!anio.value || f.dataset.anio === anio.value) && (!cat.value || f.dataset.cat === cat.value);
+        if (ok) { n++; suma += Number(f.dataset.monto); }
+        f.hidden = !ok || (!todos && n > LIMITE);
+      }
+      conteo.textContent = `${n} registros · ${fmt.format(suma)}`;
+      verTodos.hidden = todos || n <= LIMITE;
+      verTodos.textContent = `Ver los ${n} registros`;
+    }
+    verTodos.addEventListener('click', () => { todos = true; filtrar(); });
+    [texto, anio, cat].forEach((el) => el.addEventListener('input', filtrar));
+    filtrar();
+  </script>
+</Base>

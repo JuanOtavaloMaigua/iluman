@@ -1,0 +1,17 @@
+{
+  // Cloudflare Workers con archivos estáticos (sin servidor).
+  // Despliegue: `npm run deploy` (requiere `npx wrangler login` una vez)
+  // o automático desde GitHub Actions con el secreto CLOUDFLARE_API_TOKEN.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "iluman-transparente",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  // juanotavalo.dev debe estar en tu cuenta de Cloudflare.
+  // Wrangler crea el registro DNS del subdominio automáticamente.
+  "routes": [
+    { "pattern": "iluman.juanotavalo.dev", "custom_domain": true }
+  ]
+}

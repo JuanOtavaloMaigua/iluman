@@ -1,0 +1,61 @@
+---
+import { SITIO, NAV } from '../config';
+import { meta, fechaLarga } from '../lib/datos';
+import '../styles/global.css';
+
+interface Props {
+  titulo: string;
+  descripcion?: string;
+}
+const { titulo, descripcion = SITIO.subtitulo } = Astro.props;
+const ruta = Astro.url.pathname.replace(/\/?$/, '/');
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo} · {SITIO.titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={`${titulo} · ${SITIO.titulo}`} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:locale" content="es_EC" />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Ir al contenido</a>
+    <div class="aviso-superior">
+      Sitio ciudadano <strong>independiente</strong>. No es una página oficial del GAD Parroquial.
+      Todos los datos provienen de fuentes públicas enlazadas.
+    </div>
+    <header class="cabecera">
+      <div class="contenedor cabecera-in">
+        <a class="marca" href="/">
+          <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M2 26 L11 12 L16 19 L21 9 L30 26 Z" fill="currentColor" opacity=".9"/><circle cx="24" cy="7" r="3" fill="#e0a526"/></svg>
+          <span>{SITIO.titulo}</span>
+        </a>
+        <nav aria-label="Secciones">
+          <ul>
+            {NAV.map((n) => (
+              <li><a href={n.href} aria-current={ruta === n.href ? 'page' : undefined}>{n.texto}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="contenido" class="contenedor">
+      <slot />
+    </main>
+    <footer class="pie">
+      <div class="contenedor pie-in">
+        <div>
+          <p><strong>{SITIO.titulo}</strong> · Proyecto ciudadano de {SITIO.autor}.</p>
+          <p>Datos actualizados automáticamente cada semana. Última actualización: {fechaLarga(meta.actualizado)}.</p>
+        </div>
+        <div>
+          <p>¿Eres parte del GAD o encontraste un error? Escríbenos a <a href={`mailto:${SITIO.contacto}`}>{SITIO.contacto}</a>. Publicamos aclaraciones y correcciones. <a href="/metodologia/#derecho-de-respuesta">Derecho de respuesta</a>.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

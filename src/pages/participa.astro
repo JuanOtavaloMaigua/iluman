@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import { gad } from '../lib/datos';
+
+const plantilla = `Señor
+Presidente del Gobierno Autónomo Descentralizado Parroquial Rural San Juan de Ilumán
+Presente.–
+
+Yo, [nombres y apellidos], con cédula de ciudadanía N.° [número], en ejercicio del derecho de acceso a la información pública reconocido en el artículo 18, numeral 2, de la Constitución y en la Ley Orgánica de Transparencia y Acceso a la Información Pública (LOTAIP), solicito se me entregue:
+
+1. [Describa la información que necesita. Ej.: la remuneración mensual unificada de cada puesto del GAD en 2026.]
+2. [...]
+
+Solicito que la información se entregue en formato digital al correo indicado abajo o, si no fuera posible, en copias simples.
+
+Atentamente,
+
+[Firma]
+[Nombres y apellidos] · C.C. [número]
+Correo: [correo] · Teléfono: [teléfono]`;
+---
+<Base titulo="Participa" descripcion="Cómo asistir a las sesiones de la junta parroquial de Ilumán, usar la silla vacía y pedir información pública.">
+  <span class="etiqueta">Participación ciudadana</span>
+  <h1>Cómo participar</h1>
+  <p class="intro">
+    La junta parroquial es el gobierno más cercano a la gente. Cualquier persona puede ver cómo trabaja, opinar
+    y pedir información. Estas son las formas de hacerlo.
+  </p>
+
+  <div class="dos-col">
+    <div class="caja">
+      <h3>Asistir a las sesiones</h3>
+      <p>Las sesiones de las juntas parroquiales son <strong>públicas</strong> (COOTAD). Puedes entrar a escuchar sin pedir permiso.</p>
+      <p class="nota">Pregunta en la oficina del GAD ({gad.direccion}) los días y horas de las sesiones ordinarias.</p>
+    </div>
+    <div class="caja">
+      <h3>Silla vacía</h3>
+      <p>Si se va a tratar un tema que te interesa, puedes pedir ocupar la <strong>silla vacía</strong> y participar en el debate de ese punto, con voz y voto.</p>
+      <p class="nota">Se solicita por escrito y con anticipación, registrándote ante la junta.</p>
+    </div>
+    <div class="caja">
+      <h3>Asamblea parroquial</h3>
+      <p>Es el espacio donde la ciudadanía prioriza obras y decide el presupuesto participativo ({`$15.000`} en 2025).</p>
+    </div>
+    <div class="caja">
+      <h3>Rendición de cuentas</h3>
+      <p>Cada año el GAD presenta su informe en una deliberación pública donde puedes hacer preguntas. La del periodo 2024 fue el 1 de agosto de 2025.</p>
+    </div>
+  </div>
+
+  <h2>Pedir información pública</h2>
+  <p>
+    Cualquier persona puede pedir información al GAD sin explicar para qué la quiere. La institución tiene un plazo
+    corto para responder (alrededor de 10 días, según la LOTAIP).
+  </p>
+  <ol class="pasos">
+    <li>Escribe una carta dirigida al presidente del GAD con la información que necesitas. Puedes usar la plantilla de abajo.</li>
+    <li>Imprime <strong>dos copias</strong>. Entrega una en la oficina del GAD.</li>
+    <li>Pide que en tu otra copia pongan el <strong>sello de recibido con la fecha</strong>. Es tu respaldo.</li>
+    <li>Si no responden a tiempo o te niegan la información sin justificación, puedes acudir a la Defensoría del Pueblo o presentar una acción de acceso a la información pública.</li>
+  </ol>
+
+  <h3>Plantilla</h3>
+  <div class="caja">
+    <pre id="plantilla" style="white-space:pre-wrap;font-family:inherit;margin:0">{plantilla}</pre>
+  </div>
+  <button id="copiar" type="button" style="font:inherit;padding:.5rem 1rem;border-radius:6px;border:1px solid #1f5c46;background:#1f5c46;color:#fff;cursor:pointer">Copiar plantilla</button>
+  <span id="copiado" class="nota" aria-live="polite"></span>
+
+  <h2>Nuestra solicitud</h2>
+  <div class="caja caja-pregunta">
+    <p><strong>Estado: en preparación.</strong></p>
+    <p>
+      Pediremos al GAD la remuneración por puesto (2025 y 2026), la resolución que fija los sueldos de autoridades,
+      el distributivo de personal, la lista de obras y proyectos de 2025 y 2026 con sus montos, el POA, la ejecución
+      presupuestaria y los procesos de contratación de 2025. Publicaremos aquí la fecha de entrega y la respuesta.
+    </p>
+  </div>
+
+  <script>
+    document.getElementById('copiar')!.addEventListener('click', async () => {
+      const t = document.getElementById('plantilla')!.textContent || '';
+      try {
+        await navigator.clipboard.writeText(t);
+        document.getElementById('copiado')!.textContent = ' Copiada.';
+      } catch {
+        document.getElementById('copiado')!.textContent = ' No se pudo copiar; selecciona el texto manualmente.';
+      }
+    });
+  </script>
+</Base>

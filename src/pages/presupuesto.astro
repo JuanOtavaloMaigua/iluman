@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import { gad, usd } from '../lib/datos';
+
+const r = gad.rendicion2025;
+const total = r.corrienteEjecutado + r.inversionEjecutado;
+const pc = (r.corrienteEjecutado / r.presupuestoCodificado) * 100;
+const pi = (r.inversionEjecutado / r.presupuestoCodificado) * 100;
+const sinEjecutar = 100 - pc - pi;
+const proyectos = [...r.proyectos].sort((a, b) => b.ejecutado - a.ejecutado);
+const max = proyectos[0].ejecutado;
+
+// Agrupación temática hecha por este sitio para facilitar la lectura (no es una categoría oficial).
+const grupos: Record<string, RegExp> = {
+  'Cultura, fiestas y eventos': /danza|Inti Raymi|cultural|parroquializaci|navide|campament/i,
+  'Vías y obra pública': /vial|vías|anillo|casas comunales|deportivos|ornamentales|alarmas/i,
+  'Producción y economía': /pollos|ferias/i,
+  'Gestión institucional': /institucional|manual/i,
+};
+const porGrupo = Object.entries(grupos).map(([nombre, re]) => {
+  const ps = r.proyectos.filter((p) => re.test(p.nombre));
+  return { nombre, monto: ps.reduce((s, p) => s + p.ejecutado, 0), n: ps.length };
+});
+const agrupado = porGrupo.reduce((s, g) => s + g.monto, 0);
+---
+<Base titulo="Presupuesto" descripcion="Presupuesto 2025 del GAD Parroquial de Ilumán: gasto corriente, inversión y proyectos ejecutados.">
+  <span class="etiqueta">Presupuesto</span>
+  <h1>Presupuesto 2025</h1>
+  <p class="intro">
+    Cifras del Informe de Rendición de Cuentas 2025 (informe N.° {r.informe}) que el GAD entregó al Consejo de
+    Participación Ciudadana y Control Social. Estado del informe en el CPCCS: <strong>{r.estado}</strong>.
+  </p>
+
+  <div class="tarjetas">
+    <div class="tarjeta"><p class="rotulo">Presupuesto codificado</p><p class="cifra">{usd(r.presupuestoCodificado, 0)}</p></div>
+    <div class="tarjeta"><p class="rotulo">Total ejecutado</p><p class="cifra">{usd(total, 0)}</p><p class="fuente">{r.porcentajeEjecucion} % de ejecución</p></div>
+    <div class="tarjeta"><p class="rotulo">Presupuesto participativo</p><p class="cifra">{usd(r.presupuestoParticipativo, 0)}</p><p class="fuente">Decidido en asamblea parroquial</p></div>
+  </div>
+
+  <h2>¿Cómo se repartió?</h2>
+  <div class="apilada" role="img" aria-label={`Gasto corriente ${pc.toFixed(1)} %, inversión ${pi.toFixed(1)} %, sin ejecutar ${sinEjecutar.toFixed(1)} %`}>
+    <span style={`width:${pc}%;background:#b7791f`}>{pc.toFixed(0)} %</span>
+    <span style={`width:${pi}%;background:#1f5c46`}>{pi.toFixed(0)} %</span>
+    <span style={`width:${sinEjecutar}%;background:#bdb6a4`}>{sinEjecutar.toFixed(0)} %</span>
+  </div>
+  <div class="leyenda">
+    <span><i style="background:#b7791f"></i>Gasto corriente: {usd(r.corrienteEjecutado)}</span>
+    <span><i style="background:#1f5c46"></i>Inversión: {usd(r.inversionEjecutado)}</span>
+    <span><i style="background:#bdb6a4"></i>Sin ejecutar</span>
+  </div>
+
+  <div class="caja caja-dato">
+    <h3>La regla del 30 %</h3>
+    <p>
+      Por ley (COOTAD), una junta parroquial puede destinar <strong>como máximo el 30 %</strong> de su presupuesto a
+      gasto corriente (sueldos, servicios básicos, suministros). El resto debe ir a inversión: obras, programas y proyectos.
+    </p>
+    <p>
+      Ilumán planificó {usd(r.corrientePlanificado)} de gasto corriente, que es el <strong>{((r.corrientePlanificado / r.presupuestoCodificado) * 100).toFixed(1).replace('.', ',')} %</strong> de su presupuesto:
+      prácticamente el tope permitido.
+    </p>
+  </div>
+
+  <h2>Por tema</h2>
+  <p class="nota">Agrupación hecha por este sitio para facilitar la lectura; no es una clasificación oficial del GAD.</p>
+  <div class="tabla-envoltura">
+    <table>
+      <thead><tr><th>Tema</th><th class="num">Proyectos</th><th class="num">Ejecutado</th><th class="num">% de la inversión</th></tr></thead>
+      <tbody>
+        {porGrupo.map((g) => (
+          <tr><td>{g.nombre}</td><td class="num">{g.n}</td><td class="num">{usd(g.monto)}</td><td class="num">{((g.monto / r.inversionEjecutado) * 100).toFixed(1)} %</td></tr>
+        ))}
+      </tbody>
+      <tfoot><tr><td>Total</td><td class="num">{r.proyectos.length}</td><td class="num">{usd(agrupado)}</td><td class="num">{((agrupado / r.inversionEjecutado) * 100).toFixed(1)} %</td></tr></tfoot>
+    </table>
+  </div>
+
+  <h2>Los {r.proyectos.length} proyectos de 2025</h2>
+  <div class="tabla-envoltura">
+    <table>
+      <thead><tr><th>Proyecto</th><th class="num">Planificado</th><th class="num">Ejecutado</th><th class="num">Cumplimiento</th><th style="width:18%"></th></tr></thead>
+      <tbody>
+        {proyectos.map((p) => {
+          const c = (p.ejecutado / p.planificado) * 100;
+          return (
+            <tr>
+              <td>{p.nombre}</td>
+              <td class="num">{usd(p.planificado)}</td>
+              <td class="num">{usd(p.ejecutado)}</td>
+              <td class="num">{c.toFixed(1)} % {c > 100 && <span class="chip ocre" title="Se ejecutó más de lo planificado">sobre lo planificado</span>}</td>
+              <td><div class="barra"><span style={`width:${(p.ejecutado / max) * 100}%`}></span></div></td>
+            </tr>
+          );
+        })}
+      </tbody>
+      <tfoot><tr><td>Total</td><td class="num">{usd(r.proyectos.reduce((s, p) => s + p.planificado, 0))}</td><td class="num">{usd(r.inversionEjecutado)}</td><td class="num">{((r.inversionEjecutado / r.proyectos.reduce((s, p) => s + p.planificado, 0)) * 100).toFixed(2)} %</td><td></td></tr></tfoot>
+    </table>
+  </div>
+  <p class="nota">
+    Fuente: CPCCS, Informe de Rendición de Cuentas N.° {r.informe}, periodo 2025. Consulta pública en <a href={r.url}>systempro.cpccs.gob.ec/rendicion</a> (Instituciones → Informes de instituciones → 2025 → «Iluman»).
+    Los nombres de los proyectos están resumidos; el texto completo está en el informe.
+  </p>
+
+  <h2>2026</h2>
+  <p>
+    Para 2026, el Ministerio de Economía y Finanzas estima transferir a Ilumán <strong>{usd(gad.asignacion2026.monto)}</strong>,
+    alrededor de un 14 % más que el presupuesto de 2025. El informe de lo que se haga con ese dinero se presentará en 2027.
+  </p>
+  <p class="nota">Fuente: {gad.asignacion2026.fuente}</p>
+</Base>

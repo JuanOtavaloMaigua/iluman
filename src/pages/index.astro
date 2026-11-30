@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import { gad, contratos, usd, resumenPorAnio, meta, fechaLarga } from '../lib/datos';
+
+const r = gad.rendicion2025;
+const resumen = resumenPorAnio();
+const sercop2025 = resumen.find((x) => x.anio === 2025);
+const topProyectos = [...r.proyectos].sort((a, b) => b.ejecutado - a.ejecutado).slice(0, 6);
+const max = topProyectos[0].ejecutado;
+const pctCorriente = (r.corrientePlanificado / r.presupuestoCodificado) * 100;
+---
+<Base titulo="Inicio">
+  <span class="etiqueta">San Juan de Ilumán · Otavalo · Imbabura</span>
+  <h1>¿Cómo se usa el dinero público en Ilumán?</h1>
+  <p class="intro">
+    Este sitio reúne en un solo lugar la información pública del <strong>{gad.nombreCorto}</strong>:
+    su presupuesto, los contratos que registra en Compras Públicas, las obras que otras instituciones hacen
+    en la parroquia y las reglas que fijan los sueldos de sus autoridades. Cada número tiene su fuente enlazada.
+  </p>
+
+  <div class="tarjetas">
+    <div class="tarjeta">
+      <p class="rotulo">Presupuesto del GAD en 2025</p>
+      <p class="cifra">{usd(r.presupuestoCodificado, 0)}</p>
+      <p class="fuente">Rendición de cuentas 2025 (CPCCS)</p>
+    </div>
+    <div class="tarjeta">
+      <p class="rotulo">Invertido en obras y proyectos (2025)</p>
+      <p class="cifra">{usd(r.inversionEjecutado, 0)}</p>
+      <p class="fuente">{r.proyectos.length} proyectos reportados</p>
+    </div>
+    <div class="tarjeta">
+      <p class="rotulo">Gasto corriente: sueldos y funcionamiento (2025)</p>
+      <p class="cifra">{usd(r.corrienteEjecutado, 0)}</p>
+      <p class="fuente">Planificado: {pctCorriente.toFixed(1).replace('.', ',')} % del presupuesto (tope legal: 30 %)</p>
+    </div>
+    <div class="tarjeta">
+      <p class="rotulo">Asignación estimada del Estado para 2026</p>
+      <p class="cifra">{usd(gad.asignacion2026.monto, 0)}</p>
+      <p class="fuente">Ministerio de Economía y Finanzas</p>
+    </div>
+  </div>
+
+  <h2>¿En qué se invirtió en 2025?</h2>
+  <p>Los seis proyectos con más dinero ejecutado, según el informe que el propio GAD entregó al CPCCS.</p>
+  <div class="tabla-envoltura">
+    <table>
+      <thead><tr><th>Proyecto</th><th class="num">Ejecutado</th><th style="width:30%"></th></tr></thead>
+      <tbody>
+        {topProyectos.map((p) => (
+          <tr>
+            <td>{p.nombre}</td>
+            <td class="num">{usd(p.ejecutado)}</td>
+            <td><div class="barra"><span style={`width:${(p.ejecutado / max) * 100}%`}></span></div></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p><a href="/presupuesto/">Ver los {r.proyectos.length} proyectos y el presupuesto completo →</a></p>
+
+  <h2>Preguntas pendientes</h2>
+  <p>
+    Estas son dudas que salen al comparar las fuentes públicas. <strong>No son acusaciones.</strong> Pueden tener
+    explicaciones normales, y por eso las planteamos al GAD mediante una solicitud de acceso a la información pública.
+    Si el GAD responde, publicaremos su respuesta aquí.
+  </p>
+
+  <div class="caja caja-pregunta">
+    <h3>1. ¿Cómo se ejecutaron los {usd(r.inversionEjecutado, 0)} de inversión de 2025?</h3>
+    <p>
+      En la rendición de cuentas 2025 el GAD reporta {usd(r.inversionEjecutado)} de inversión ejecutada.
+      En la plataforma de Compras Públicas (SERCOP) constan, para ese año, {sercop2025?.registros ?? 0} órdenes
+      por un total de {usd(sercop2025?.total ?? 0)}.
+    </p>
+    <p class="nota">
+      Parte de la diferencia puede deberse a compras de ínfima cuantía (no se publican en esta plataforma),
+      a dinero transferido por convenios (por ejemplo, $32.000 de contraparte para adoquinados y $20.656 para la
+      cuadrilla vial de la Prefectura) y a personal pagado con fondos de proyectos. Pedimos el detalle.
+    </p>
+  </div>
+
+  <div class="caja caja-pregunta">
+    <h3>2. ¿Cuánto ganan el presidente, los vocales y el personal?</h3>
+    <p>
+      La ley obliga a publicar la remuneración mensual por puesto, pero el sitio web del GAD está suspendido
+      y el Portal Nacional de Transparencia no estuvo disponible al revisarlo. Mientras tanto mostramos los <a href="/sueldos/">topes legales que aplican a Ilumán</a>.
+    </p>
+  </div>
+
+  <div class="caja caja-pregunta">
+    <h3>3. ¿Dónde están los documentos de respaldo?</h3>
+    <p>
+      El informe de rendición de cuentas enlaza sus medios de verificación (POA, ejecución presupuestaria) al sitio
+      web del GAD. Al {fechaLarga(meta.actualizado)}, ese sitio muestra «Account Suspended», así que esos documentos no
+      se pueden consultar en línea.
+    </p>
+  </div>
+
+  <h2>Explora</h2>
+  <div class="explora">
+    <a class="caja" href="/contratos/"><strong>Contratos del GAD →</strong><br /><span class="nota">{contratos.length} registros en Compras Públicas desde 2023, con buscador.</span></a>
+    <a class="caja" href="/obras/"><strong>Obras de otras instituciones →</strong><br /><span class="nota">Prefectura y Municipio en Ilumán, incluido un adoquinado de más de $1 millón.</span></a>
+    <a class="caja" href="/participa/"><strong>Cómo participar →</strong><br /><span class="nota">Sesiones públicas, silla vacía, asamblea parroquial y cómo pedir información.</span></a>
+    <a class="caja" href="/metodologia/"><strong>Fuentes y políticas →</strong><br /><span class="nota">De dónde sale cada dato, qué publicamos y qué no.</span></a>
+  </div>
+</Base>

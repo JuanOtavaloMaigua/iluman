@@ -1,0 +1,67 @@
+{
+  "nombre": "Gobierno Autónomo Descentralizado Parroquial Rural San Juan de Ilumán",
+  "nombreCorto": "GAD Parroquial de Ilumán",
+  "canton": "Otavalo",
+  "provincia": "Imbabura",
+  "ruc": "1060018710001",
+  "codigoSercop": "115769",
+  "direccion": "Calles Luis Mejía y Edmundo Grijalva, Ilumán",
+  "web": "https://gadsanjuandeiluman.gob.ec",
+  "webEstado": "Suspendida al 29/11/2026 (el proveedor de hosting muestra «Account Suspended»).",
+  "autoridades": {
+    "periodo": "2023 – 2027",
+    "presidente": "Alberto Santacruz Maldonado",
+    "presidenteFuente": "Representante legal según el Informe de Rendición de Cuentas 2025 (CPCCS, informe N.° 19488).",
+    "vocales": 4,
+    "nota": "La junta tiene 5 vocales electos; el más votado preside. Publicamos solo el nombre del presidente porque es el único que consta en las fuentes revisadas. Los nombres de los demás vocales se añadirán cuando consten en una fuente oficial."
+  },
+  "rendicion2025": {
+    "informe": 19488,
+    "estado": "CUMPLIDO",
+    "url": "https://systempro.cpccs.gob.ec/rendicion/",
+    "presupuestoCodificado": 299283.78,
+    "corrientePlanificado": 89785.13,
+    "corrienteEjecutado": 88997.95,
+    "inversionPlanificado": 209498.65,
+    "inversionEjecutado": 181369.21,
+    "porcentajeEjecucion": 90.34,
+    "presupuestoParticipativo": 15000,
+    "proyectos": [
+      { "nombre": "Campamentos vacacionales para niñas, niños y adolescentes", "planificado": 1500, "ejecutado": 1457.67 },
+      { "nombre": "Fortalecimiento del grupo de danza Tushuy Ilumán", "planificado": 10000, "ejecutado": 9553.77 },
+      { "nombre": "Promoción cultural y organización del Inti Raymi", "planificado": 5550, "ejecutado": 5550 },
+      { "nombre": "Fortalecimiento cultural y tradicional en barrios y comunidades", "planificado": 6000, "ejecutado": 6000 },
+      { "nombre": "Actividades por los 139 años de parroquialización", "planificado": 17000, "ejecutado": 17000 },
+      { "nombre": "Tradiciones navideñas en comunidades y barrios", "planificado": 9650, "ejecutado": 9650 },
+      { "nombre": "Mantenimiento y limpieza de vías y quebradas con maquinaria pesada", "planificado": 1500, "ejecutado": 2738.42 },
+      { "nombre": "Plantas ornamentales para parterres de avenidas principales", "planificado": 1000, "ejecutado": 1361 },
+      { "nombre": "Entrega de pollos de engorde e insumos agropecuarios", "planificado": 4000, "ejecutado": 3960 },
+      { "nombre": "Ferias artesanales, textiles y gastronómicas", "planificado": 8000, "ejecutado": 7990 },
+      { "nombre": "Estudios y contraparte para el anillo vial de Carabuela y calle Esparza (San Carlos)", "planificado": 32000, "ejecutado": 32000 },
+      { "nombre": "Mantenimiento y equipamiento de casas comunales (presupuesto participativo)", "planificado": 15000, "ejecutado": 13785.53 },
+      { "nombre": "Equipamiento e iluminación de espacios deportivos y recreativos", "planificado": 17500, "ejecutado": 17234.44 },
+      { "nombre": "Mantenimiento vial rutinario con cuadrilla de la Prefectura", "planificado": 21000, "ejecutado": 20655.85 },
+      { "nombre": "Alarmas comunitarias antirrobo", "planificado": 1500, "ejecutado": 1470 },
+      { "nombre": "Manual de procedimientos administrativos y financieros", "planificado": 3500, "ejecutado": 3500 },
+      { "nombre": "Fortalecimiento institucional del GAD", "planificado": 27500, "ejecutado": 27462.53 }
+    ]
+  },
+  "asignacion2026": {
+    "monto": 341426.45,
+    "fuente": "Acuerdo del Ministerio de Economía y Finanzas: asignación estimada 2026 a GAD parroquiales rurales, publicado en el Registro Oficial (Edición Especial N.° 241, 11/03/2026)."
+  },
+  "sueldos": {
+    "norma": "Acuerdo Ministerial MDT-2025-179 (12/11/2025)",
+    "normaUrl": "https://www.trabajo.gob.ec/wp-content/uploads/2025/11/Acuerdo-Ministerial-Nro.-MDT-2025-179-signed.pdf",
+    "sbu2026": 482,
+    "topeVocalesPorcentaje": 40,
+    "escalaPresidente": [
+      { "grupo": "PC-1", "rango": "Hasta $92.000", "techo": 1180 },
+      { "grupo": "PC-2", "rango": "$92.001 – $262.200", "techo": 1380 },
+      { "grupo": "PC-3", "rango": "$262.001 – $500.000", "techo": 2100 },
+      { "grupo": "PC-4", "rango": "Más de $500.000", "techo": 2300 }
+    ],
+    "grupoIluman": "PC-3",
+    "pisoSecretario": 800
+  }
+}
