@@ -52,5 +52,4 @@ Sin los secretos, el workflow igual actualiza datos y compila, pero no publica.
 ## Políticas editoriales
 
 Están publicadas en `/metodologia/`. En resumen: solo información pública con su fuente; datos separados de
-opiniones; preguntas, no acusaciones; personal de base sin nombres; contratistas solo con el nombre publicado en el
-SERCOP; correcciones visibles y derecho de respuesta.
+opiniones; preguntas, no acusaciones; personal de base sin nombres; contratistas sin nombres (enlace al registro oficial); correcciones visibles y derecho de respuesta.

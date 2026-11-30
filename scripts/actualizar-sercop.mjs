@@ -6,9 +6,9 @@
 //   node scripts/actualizar-sercop.mjs          -> consulta la API y fusiona
 //   node scripts/actualizar-sercop.mjs --seed   -> crea el archivo desde scripts/seed-rows.json
 //
-// Política: solo se guardan datos del proceso (objeto, monto, fechas) y,
-// para el ganador, únicamente el nombre que publica el SERCOP. Nunca cédulas,
-// RUC de personas naturales, direcciones ni teléfonos.
+// Política: solo se guardan datos del proceso (objeto, monto, fechas, número de
+// ofertas, plazo). No se guardan nombres de contratistas, cédulas, RUC,
+// direcciones ni teléfonos: quien quiera verlos puede abrir el registro oficial.
 
 import { readFile, writeFile } from 'node:fs/promises';
 
@@ -61,7 +61,6 @@ async function detalle(ocid) {
     const award = (rel.awards || [])[0];
     const contrato = (rel.contracts || [])[0];
     return {
-      ganador: award?.suppliers?.map((s) => s.name).join(', ') || null,
       ofertas: rel.tender?.numberOfTenderers ?? null,
       plazoDias: contrato?.period?.durationInDays ?? null,
     };
@@ -103,9 +102,9 @@ async function guardar(lista, nota) {
 
 // Detalles verificados a mano el 29/11/2026 (la API no siempre los devuelve).
 const DETALLES_CONOCIDOS = {
-  'ocds-5wno2w-CDC-GADPRSJI-2024-02-115769': { ganador: 'MOYANO VALENZUELA OSCAR GUSTAVO', ofertas: 1, plazoDias: 90 },
-  'ocds-5wno2w-SIE-GADPRSJI-2024-01-115769': { ganador: 'ECHEVERRIA BARRERA MARCO LAUREANO', ofertas: 2, plazoDias: 15 },
-  'ocds-5wno2w-LICO-GADPRSJI-2026-00001-115769': { ganador: 'LOPEZ GUEVARA FAUSTO MARCELO', ofertas: 3, plazoDias: 45 },
+  'ocds-5wno2w-CDC-GADPRSJI-2024-02-115769': { ofertas: 1, plazoDias: 90 },
+  'ocds-5wno2w-SIE-GADPRSJI-2024-01-115769': { ofertas: 2, plazoDias: 15 },
+  'ocds-5wno2w-LICO-GADPRSJI-2026-00001-115769': { ofertas: 3, plazoDias: 45 },
 };
 
 async function seed() {
@@ -143,9 +142,10 @@ async function actualizar() {
     }
   }
 
-  // Ganador y número de ofertas para procesos grandes que aún no los tienen.
+  // Número de ofertas y plazo para procesos grandes que aún no los tienen.
   for (const c of porId.values()) {
-    if (c.categoria === 'Proceso de contratación' && !c.ganador) {
+    delete c.ganador;
+    if (c.categoria === 'Proceso de contratación' && c.ofertas == null && c.plazoDias == null) {
       Object.assign(c, DETALLES_CONOCIDOS[c.ocid] || (await detalle(c.ocid)));
       await new Promise((ok) => setTimeout(ok, 800));
     }

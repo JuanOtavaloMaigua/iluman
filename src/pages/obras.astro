@@ -22,7 +22,7 @@ import { otras, usd, enlaceOcds } from '../lib/datos';
   <h2>Contratos encontrados</h2>
   <div class="tabla-envoltura">
     <table>
-      <thead><tr><th>Año</th><th>Institución</th><th>Obra</th><th>Contratista</th><th class="num">Monto</th></tr></thead>
+      <thead><tr><th>Año</th><th>Institución</th><th>Obra</th><th class="num">Ofertas</th><th class="num">Monto</th></tr></thead>
       <tbody>
         {otras.map((o) => (
           <tr>
@@ -33,7 +33,7 @@ import { otras, usd, enlaceOcds } from '../lib/datos';
               {o.nota && <><br /><span class="nota">{o.nota}</span></>}
               <br /><a class="nota" href={enlaceOcds(o.ocid)} rel="nofollow">{o.codigo}</a>
             </td>
-            <td>{o.ganador ?? <span class="nota">No disponible</span>}{o.ofertas ? <><br /><span class="nota">{o.ofertas} ofertas</span></> : null}</td>
+            <td class="num">{o.ofertas ?? '—'}</td>
             <td class="num">{usd(o.monto)}</td>
           </tr>
         ))}

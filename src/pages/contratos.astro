@@ -45,10 +45,10 @@ const ordenados = [...contratos].sort((a, b) => (b.fecha || '').localeCompare(a.
   <p class="nota">El año corresponde al que el SERCOP asigna al proceso, que puede ser distinto del año de la fecha de adjudicación.</p>
 
   <h2>Procesos de contratación</h2>
-  <p>Las compras más grandes. Para el ganador mostramos únicamente el nombre que publica el SERCOP.</p>
+  <p>Las compras más grandes. No mostramos el nombre de los contratistas; está en el registro oficial de cada proceso (enlace bajo el objeto).</p>
   <div class="tabla-envoltura">
     <table>
-      <thead><tr><th>Año</th><th>Objeto</th><th>Tipo</th><th>Ganador</th><th class="num">Ofertas</th><th class="num">Monto</th></tr></thead>
+      <thead><tr><th>Año</th><th>Objeto</th><th>Tipo</th><th class="num">Ofertas</th><th class="num">Plazo</th><th class="num">Monto</th></tr></thead>
       <tbody>
         {procesos.sort((a, b) => b.anio - a.anio).map((c) => (
           <tr>
@@ -58,8 +58,8 @@ const ordenados = [...contratos].sort((a, b) => (b.fecha || '').localeCompare(a.
               <br /><a class="nota" href={enlaceOcds(c.ocid)} rel="nofollow">{codigoProceso(c.ocid)}</a>
             </td>
             <td>{c.tipo ?? '—'}</td>
-            <td>{c.ganador ?? <span class="nota">No disponible</span>}</td>
             <td class="num">{c.ofertas ?? '—'}</td>
+            <td class="num">{c.plazoDias ? `${c.plazoDias} días` : '—'}</td>
             <td class="num">{usd(c.monto)}{c.presupuesto && c.monto && c.presupuesto > c.monto ? <><br /><span class="nota">Presup.: {usd(c.presupuesto)}</span></> : null}</td>
           </tr>
         ))}
@@ -93,7 +93,7 @@ const ordenados = [...contratos].sort((a, b) => (b.fecha || '').localeCompare(a.
       <thead><tr><th>Fecha</th><th>Descripción</th><th>Tipo</th><th class="num">Monto</th></tr></thead>
       <tbody>
         {ordenados.map((c) => (
-          <tr data-anio={c.anio} data-cat={c.categoria} data-monto={c.monto ?? 0} data-texto={`${c.descripcion} ${c.ocid} ${c.ganador ?? ''}`.toLowerCase()}>
+          <tr data-anio={c.anio} data-cat={c.categoria} data-monto={c.monto ?? 0} data-texto={`${c.descripcion} ${c.ocid}`.toLowerCase()}>
             <td style="white-space:nowrap">{c.fecha ?? '—'}</td>
             <td>{c.descripcion || <em>Sin descripción</em>}<br /><a class="nota" href={enlaceOcds(c.ocid)} rel="nofollow">{codigoProceso(c.ocid)}</a></td>
             <td><span class={c.categoria === 'Catálogo electrónico' ? 'chip gris' : 'chip'}>{c.categoria}</span></td>

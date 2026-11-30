@@ -12,7 +12,6 @@ export interface Contrato {
   monto: number | null;
   presupuesto: number | null;
   descripcion: string;
-  ganador?: string | null;
   ofertas?: number | null;
   plazoDias?: number | null;
 }
