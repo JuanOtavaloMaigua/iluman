@@ -5,7 +5,7 @@ export const SITIO = {
   autor: 'Juan Otavalo Maigua',
   // Cambia este correo por uno que revises. Es el canal para el derecho de respuesta.
   contacto: 'juanotavalomaigua@gmail.com',
-  repositorio: 'https://github.com/JuanOtavaloMaigua/iluman-transparente',
+  repositorio: 'https://github.com/JuanOtavaloMaigua/iluman',
 };
 
 export const NAV = [
